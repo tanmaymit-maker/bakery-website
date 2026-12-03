@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Confirmed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <div id="result" class="box"></div>
+    <a class="btn" href="index.html">Back to Home</a>
+  </main>
+  <footer id="footer"></footer>
+  <script src="common.js"></script>
+  <script>
+    // Member 4: show the latest order
+    const order = getData("orders", []).pop();
+    document.getElementById("result").innerHTML = order ? `
+      <h1>Order Confirmed!</h1>
+      <p>Order ID: ${order.id}</p>
+      <p>Thank you, ${safe(order.name)}.</p>
+      <p>Delivery to: ${safe(order.address)}</p>
+      <p>Payment: ${order.payment}</p>
+      <h3>Total: ₹${order.total}</h3>` : "No order found.";
+  </script>
+</body>
+</html>

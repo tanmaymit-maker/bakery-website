@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <h1>Checkout</h1>
+    <div class="box">
+      <h2>Order Summary</h2>
+      <div id="summary"></div>
+    </div>
+
+    <form id="form" class="box">
+      <h2>Delivery Details</h2>
+      <input id="name" placeholder="Full name" required>
+      <input id="phone" placeholder="10 digit phone number" pattern="[0-9]{10}" required>
+      <textarea id="address" placeholder="Delivery address" required></textarea>
+      <h2>Payment Method</h2>
+      <select id="payment">
+        <option>Cash on Delivery</option>
+        <option>UPI (Demo)</option>
+        <option>Card (Demo)</option>
+      </select>
+      <button id="place">Place Order</button>
+      <p id="status"></p>
+    </form>
+  </main>
+  <footer id="footer"></footer>
+  <script src="common.js"></script>
+  <script>
+    // Member 4: order summary and order processing
+    const cart = getData("cart", []);
+    if (cart.length === 0) location.href = "cart.html";
+
+    document.getElementById("summary").innerHTML = cart.map(function (item) {
+      return `<p>${item.name} x ${item.qty} = ₹${item.price * item.qty}</p>`;
+    }).join("") + `<h3>Total: ₹${getTotal(cart)}</h3>`;
+
+    document.getElementById("name").value = getData("user", { name: "" }).name;
+
+    document.getElementById("form").onsubmit = function (e) {
+      e.preventDefault();
+      document.getElementById("place").disabled = true;
+      document.getElementById("status").textContent = "Processing your order...";
+
+      const order = {
+        id: "ORD" + Date.now(),
+        name: document.getElementById("name").value,
+        phone: document.getElementById("phone").value,
+        address: document.getElementById("address").value,
+        payment: document.getElementById("payment").value,
+        items: cart,
+        total: getTotal(cart)
+      };
+
+      // Wait 2 seconds, then save the order and empty the cart
+      setTimeout(function () {
+        const orders = getData("orders", []);
+        orders.push(order);
+        saveData("orders", orders);
+        localStorage.removeItem("cart");
+        location.href = "confirm.html";
+      }, 2000);
+    };
+  </script>
+</body>
+</html>

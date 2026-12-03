@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sweet Crumbs Bakery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <h1>Freshly Baked, Every Day</h1>
+    <p>Cakes, breads, cookies and more.</p>
+    <a class="btn" href="products.html">Shop Now</a>
+    <h2>Popular Items</h2>
+    <div id="popular" class="grid"></div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="products.js"></script>
+  <script src="common.js"></script>
+  <script>
+    // Show the first three products
+    document.getElementById("popular").innerHTML = products.slice(0, 3).map(function (p) {
+      return `<div class="card">
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <p>₹${p.price}</p>
+        <a href="product.html?id=${p.id}">View Details</a>
+      </div>`;
+    }).join("");
+  </script>
+</body>
+</html>

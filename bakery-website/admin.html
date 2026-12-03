@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Panel</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <h1>Admin Panel (Demo)</h1>
+    <h2>Orders</h2>
+    <table id="orders"></table>
+    <h2>Products</h2>
+    <table id="items"></table>
+  </main>
+  <footer id="footer"></footer>
+  <script src="products.js"></script>
+  <script src="common.js"></script>
+  <script>
+    // Member 5: list orders and products
+    const orders = getData("orders", []);
+    document.getElementById("orders").innerHTML =
+      "<tr><th>Order ID</th><th>Name</th><th>Payment</th><th>Total</th></tr>" +
+      (orders.map(function (o) {
+        return `<tr><td>${o.id}</td><td>${safe(o.name)}</td><td>${o.payment}</td><td>₹${o.total}</td></tr>`;
+      }).join("") || '<tr><td colspan="4">No orders yet.</td></tr>');
+
+    document.getElementById("items").innerHTML =
+      "<tr><th>ID</th><th>Name</th><th>Price</th></tr>" +
+      products.map(function (p) {
+        return `<tr><td>${p.id}</td><td>${p.name}</td><td>₹${p.price}</td></tr>`;
+      }).join("");
+  </script>
+</body>
+</html>

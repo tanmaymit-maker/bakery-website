@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <p><b>Demo only:</b> no password is needed.</p>
+
+    <form id="register" class="box">
+      <h2>Register</h2>
+      <input id="regName" placeholder="Your name" required>
+      <input id="regEmail" type="email" placeholder="Email" required>
+      <button>Register</button>
+    </form>
+
+    <form id="login" class="box">
+      <h2>Login</h2>
+      <input id="logEmail" type="email" placeholder="Registered email" required>
+      <button>Login</button>
+      <p id="error"></p>
+    </form>
+
+    <button id="guest">Continue as Guest</button>
+  </main>
+  <footer id="footer"></footer>
+  <script src="common.js"></script>
+  <script>
+    // Member 4: register, login and guest checkout
+    function goNext(user) {
+      saveData("user", user);
+      location.href = getData("cart", []).length ? "checkout.html" : "products.html";
+    }
+
+    document.getElementById("register").onsubmit = function (e) {
+      e.preventDefault();
+      const account = { name: document.getElementById("regName").value, email: document.getElementById("regEmail").value };
+      const accounts = getData("accounts", []);
+      accounts.push(account);
+      saveData("accounts", accounts);
+      goNext(account);
+    };
+
+    document.getElementById("login").onsubmit = function (e) {
+      e.preventDefault();
+      const email = document.getElementById("logEmail").value;
+      const account = getData("accounts", []).find(function (a) { return a.email === email; });
+      if (account) {
+        goNext(account);
+      } else {
+        document.getElementById("error").textContent = "Email not found. Please register first.";
+      }
+    };
+
+    document.getElementById("guest").onclick = function () {
+      goNext({ name: "", email: "" });
+    };
+  </script>
+</body>
+</html>

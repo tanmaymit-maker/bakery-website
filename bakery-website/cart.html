@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="header"></header>
+  <main>
+    <h1>Review Your Cart</h1>
+    <div id="cart"></div>
+  </main>
+  <footer id="footer"></footer>
+  <script src="common.js"></script>
+  <script>
+    // Member 3: show cart items and total
+    function showCart() {
+      const cart = getData("cart", []);
+      const area = document.getElementById("cart");
+
+      if (cart.length === 0) {
+        area.innerHTML = '<p>Your cart is empty.</p><a class="btn" href="products.html">See Products</a>';
+        return;
+      }
+
+      const rows = cart.map(function (item, i) {
+        return `<tr>
+          <td>${item.name}</td>
+          <td><button onclick="changeQty(${i}, -1)">-</button> ${item.qty} <button onclick="changeQty(${i}, 1)">+</button></td>
+          <td>₹${item.price * item.qty}</td>
+          <td><button onclick="removeItem(${i})">Remove</button></td>
+        </tr>`;
+      }).join("");
+
+      // Logged in users and guests go straight to checkout
+      const next = getData("user", null) ? "checkout.html" : "login.html";
+
+      area.innerHTML = `
+        <table><tr><th>Item</th><th>Qty</th><th>Price</th><th></th></tr>${rows}</table>
+        <h3>Total: ₹${getTotal(cart)}</h3>
+        <a class="btn" href="${next}">Continue to Checkout</a>`;
+    }
+
+    function changeQty(i, change) {
+      const cart = getData("cart", []);
+      cart[i].qty = Math.max(1, cart[i].qty + change);
+      saveData("cart", cart);
+      showCart();
+      showHeader();
+    }
+
+    function removeItem(i) {
+      const cart = getData("cart", []);
+      cart.splice(i, 1);
+      saveData("cart", cart);
+      showCart();
+      showHeader();
+    }
+
+    showCart();
+  </script>
+</body>
+</html>
